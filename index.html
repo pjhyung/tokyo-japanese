@@ -270,7 +270,7 @@
       <span id="today-label">2026.11.28 (토)</span>
     </div>
     <h1>여행 일본어 <span class="ten">10분</span> 연습</h1>
-    <p class="sub">출발까지 <b id="dday-text">D-1</b> · 매일 아침 한 Day씩, 12일이면 120문장</p>
+    <p class="sub"><span id="dday-prefix">출발까지 </span><b id="dday-text">D-1</b> · 매일 아침 한 Day씩, 12일이면 120문장</p>
 
     <div class="stats">
       <div class="stat"><span class="k">D-Day</span><span class="v" id="stat-dday">D-8</span></div>
@@ -464,6 +464,8 @@
     else if (today <= end) ddayText = "여행 중 " + (Math.round((today - start) / DAY_MS) + 1) + "일차";
     else ddayText = "여행 후";
     document.getElementById("dday-text").textContent = ddayText === "D-DAY" ? "오늘 출발!" : ddayText;
+    var prefixEl = document.getElementById("dday-prefix");
+    if (prefixEl) prefixEl.textContent = dday > 0 ? "출발까지 " : "";
     document.getElementById("stat-dday").textContent = ddayText;
     document.getElementById("today-label").textContent = fmtDate(
       today.getFullYear() + "-" + pad2(today.getMonth() + 1) + "-" + pad2(today.getDate())
